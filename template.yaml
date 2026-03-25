@@ -1,0 +1,38 @@
+template:
+  language: fr               # fr | en
+  format: full               # full | brief | slack | html
+  include_iocs: true         # Inclure les IOC dans le rapport
+  include_mitre: true        # Mapper les TTPs sur MITRE ATT&CK
+  include_apt_profile: true  # Fiche APT pour chaque groupe identifié
+  include_attack_diagram: true  # Diagramme Mermaid de la kill chain
+  include_geo_map: true      # Carte d'impact géographique
+  include_attack_taxonomy: true  # Badges de catégorisation des attaques
+  severity_threshold: medium # low | medium | high | critical
+  time_window_hours: 24
+
+  sections:
+    - tldr                   # Résumé exécutif (3-5 points)
+    - attack_taxonomy        # Panorama visuel des types d'attaques du jour
+    - apt_profiles           # Fiches APT pour chaque groupe identifié
+    - active_threats         # Menaces actives & incidents (avec diagrammes kill chain)
+    - cve                    # Vulnérabilités critiques
+    - geo_impact             # Impact géographique (tableau + carte ASCII/Mermaid)
+    - trends                 # Tendances & analyses
+    - recommendations        # Recommandations CSIRT actionnables
+    - sources                # Sources consultées
+
+  brief_format:
+    max_items_per_section: 3
+    max_lines_per_item: 2
+    sections: [tldr, attack_taxonomy, cve, recommendations]
+
+  slack_format:
+    emoji: true
+    max_total_items: 5
+    sections: [tldr, recommendations]
+
+  html_format:              # Utilisé avec --format html
+    output_file: "reports/YYYY-MM-DD.html"
+    include_leaflet_map: true   # Carte interactive Leaflet.js
+    include_chartjs: true       # Graphiques Chart.js
+    theme: dark                 # dark | light

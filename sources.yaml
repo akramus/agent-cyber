@@ -1,0 +1,50 @@
+sources:
+  - id: cisa
+    name: "CISA Advisories"
+    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+    type: rss
+    enabled: true
+    tags: [advisories, us-cert, official]
+
+  - id: nvd
+    name: "NVD API v2 — CVE récentes HIGH/CRITICAL"
+    # URL template — Claude doit calculer les dates dynamiquement au moment du /veille
+    # Format : https://services.nvd.nist.gov/rest/json/cves/2.0?cvssV3Severity=HIGH&resultsPerPage=20&pubStartDate=YYYY-MM-DDTHH:MM:SS.000&pubEndDate=YYYY-MM-DDTHH:MM:SS.000
+    url: "https://services.nvd.nist.gov/rest/json/cves/2.0?cvssV3Severity=HIGH&resultsPerPage=20"
+    type: api_json
+    enabled: true
+    tags: [cve, vulnerabilities]
+    date_dynamic: true        # Claude calcule pubStartDate/pubEndDate selon --since (défaut 24h)
+    filter:
+      cvss_min: 7.0
+      severities: [HIGH, CRITICAL]
+
+  - id: sans_isc
+    name: "SANS Internet Storm Center"
+    url: "https://isc.sans.edu/rssfeed_full.xml"
+    type: rss
+    enabled: true
+    tags: [incidents, malware, ioc, honeypot, handlers]
+    # Remplace BleepingComputer (403). SANS ISC est plus orienté CSIRT :
+    # données honeypot, IOC quotidiens, analyses des handlers de garde.
+
+  - id: thehackernews
+    name: "The Hacker News"
+    url: "https://feeds.feedburner.com/TheHackersNews"
+    type: rss
+    enabled: true
+    tags: [threat-intel, exploits, apt]
+
+  - id: anssi
+    name: "ANSSI CERT-FR"
+    url: "https://www.cert.ssi.gouv.fr/feed/"
+    type: rss
+    enabled: true
+    tags: [france, official, advisories]
+
+  - id: schneier
+    name: "Schneier on Security"
+    url: "https://www.schneier.com/feed/atom/"
+    type: rss
+    enabled: true
+    tags: [analysis, policy, deep-dive]
